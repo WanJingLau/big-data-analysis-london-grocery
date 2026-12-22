@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Big Data analysis",
+      "type": "process",
+      "command": "Rscript",
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "$r = Get-Command Rscript.exe -ErrorAction SilentlyContinue; if ($r) { & $r.Source --vanilla ./Code.R } else { $dir = (Get-ItemProperty 'HKCU:/Software/R-core/R' -ErrorAction SilentlyContinue).InstallPath; if (!$dir) { $dir = (Get-ItemProperty 'HKLM:/Software/R-core/R' -ErrorAction Stop).InstallPath }; & (Join-Path $dir 'bin/Rscript.exe') --vanilla ./Code.R }; exit $LASTEXITCODE"
+        ]
+      },
+      "args": [
+        "--vanilla",
+        "${workspaceFolder}/Code.R"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
